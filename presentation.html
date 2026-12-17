@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- Telemetry Overlay © 2026 Thibault Guillaume. Tous droits réservés / All rights reserved. Licence : https://github.com/tguillaume02/telemetry-overlay/blob/main/LICENSE -->
+  <meta name="copyright" content="© 2026 Thibault Guillaume. Tous droits réservés / All rights reserved.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telemetry Overlay · Ta télémétrie (drone, FPV, GoPro, vélo) sur ta vidéo</title>
+  <meta name="description" content="Incruste altitude, vitesse, batterie, GPS et trajectoire 3D sur tes vidéos de drone, d'avion RC, de GoPro ou de vélo. Gratuit, dans le navigateur, sans rien envoyer sur un serveur.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Telemetry Overlay">
+  <meta property="og:title" content="Telemetry Overlay · Ta télémétrie (drone, FPV, GoPro, vélo) sur ta vidéo">
+  <meta property="og:description" content="Drone, FPV, avion RC, GoPro, Insta360, vélo, course, ski, voile : altitude, vitesse, GPS, cardio, carte et trajet 3D sur relief réel incrustés sur ta vidéo. Gratuit, 100 % local.">
+  <meta property="og:url" content="https://tguillaume02.github.io/telemetry-overlay/presentation.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://tguillaume02.github.io/telemetry-overlay/logo/og-image.jpg?v=4">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tguillaume02.github.io/telemetry-overlay/logo/og-image.jpg?v=4">
+  <link rel="icon" type="image/svg+xml" href="logo/telemetry-overlay-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+  <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1117">
+  <!-- Données structurées de la vidéo de présentation (recherche Vidéos de Google, moments clés) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Free Telemetry Overlay alternative: burn your FPV flight telemetry and OSD into your video",
+    "description": "Telemetry Overlay burns your flight telemetry (altitude, speed, battery, horizon, OSD, GPS map) into your FPV, drone, GoPro or bike video, right in your browser: free, no install, and your videos never leave your computer. Supports EdgeTX, Betaflight / INAV blackbox, ArduPilot, DJI, Walksnail .osd, GoPro, Insta360 and Garmin logs.",
+    "thumbnailUrl": [
+      "https://i.ytimg.com/vi/WbVDQ5K0g-s/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/WbVDQ5K0g-s/hqdefault.jpg"
+    ],
+    "uploadDate": "2026-11-22T11:54:24-08:00",
+    "duration": "PT4M4S",
+    "inLanguage": "en",
+    "embedUrl": "https://www.youtube.com/embed/WbVDQ5K0g-s",
+    "contentUrl": "https://www.youtube.com/watch?v=WbVDQ5K0g-s",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Telemetry Overlay",
+      "logo": { "@type": "ImageObject", "url": "https://tguillaume02.github.io/telemetry-overlay/logo/apple-touch-icon.png" }
+    },
+    "hasPart": [
+      { "@type": "Clip", "name": "Import the video and the log", "startOffset": 0, "endOffset": 26, "url": "https://www.youtube.com/watch?v=WbVDQ5K0g-s&t=0s" },
+      { "@type": "Clip", "name": "Automatic sync", "startOffset": 26, "endOffset": 38, "url": "https://www.youtube.com/watch?v=WbVDQ5K0g-s&t=26s" },
+      { "@type": "Clip", "name": "Original OSD, redrawn", "startOffset": 38, "endOffset": 50, "url": "https://www.youtube.com/watch?v=WbVDQ5K0g-s&t=38s" },
+      { "@type": "Clip", "name": "Gauges, layouts and appearance", "startOffset": 50, "endOffset": 88, "url": "https://www.youtube.com/watch?v=WbVDQ5K0g-s&t=50s" },
+      { "@type": "Clip", "name": "Cuts, markers and annotations", "startOffset": 88, "endOffset": 116, "url": "https://www.youtube.com/watch?v=WbVDQ5K0g-s&t=88s" },
+      { "@type": "Clip", "name": "Graph Analyzer", "startOffset": 116, "endOffset": 158, "url": "https://www.youtube.com/watch?v=WbVDQ5K0g-s&t=116s" },
+      { "@type": "Clip", "name": "Full screen", "startOffset": 158, "endOffset": 176, "url": "https://www.youtube.com/watch?v=WbVDQ5K0g-s&t=158s" },
+      { "@type": "Clip", "name": "Auto edit, export and sharing", "startOffset": 176, "endOffset": 216, "url": "https://www.youtube.com/watch?v=WbVDQ5K0g-s&t=176s" },
+      { "@type": "Clip", "name": "Flight logbook", "startOffset": 216, "endOffset": 230, "url": "https://www.youtube.com/watch?v=WbVDQ5K0g-s&t=216s" },
+      { "@type": "Clip", "name": "Project", "startOffset": 230, "endOffset": 244, "url": "https://www.youtube.com/watch?v=WbVDQ5K0g-s&t=230s" }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-2: #0b1626;
+      --panel: #161b22;
+      --line: #2a313c;
+      --text: #e6edf3;
+      --muted: #8b98a8;
+      --accent: #38bdf8;
+      --accent-ink: #04212f;
+      --blue: #1e9bff;
+      --green: #3ddc5a;
+      --grad: linear-gradient(90deg, var(--blue), var(--green));
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    /* Seuls les textes de la langue choisie s'affichent */
+    html:not([data-lang="fr"]) body [lang="fr"],
+    html:not([data-lang="en"]) body [lang="en"],
+    html:not([data-lang="es"]) body [lang="es"],
+    html:not([data-lang="de"]) body [lang="de"],
+    html:not([data-lang="pt"]) body [lang="pt"] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.55 "Segoe UI", Roboto, system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent); }
+    img { max-width: 100%; height: auto; display: block; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Barre du haut */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; gap: 18px;
+      padding: 10px 24px;
+      background: rgba(13, 17, 23, .82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: .02em; }
+    .brand img { width: 32px; height: 32px; }
+    .nav-links { display: flex; gap: 18px; margin-left: auto; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px;
+      font-weight: 700; text-decoration: none; white-space: nowrap;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-main { background: var(--grad); color: #03131d; box-shadow: 0 6px 24px rgba(30, 155, 255, .35); }
+    .btn-main:hover { box-shadow: 0 8px 30px rgba(61, 220, 90, .35); }
+    .btn-ghost { border: 1px solid var(--line); color: var(--text); background: rgba(22, 27, 34, .7); }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .btn-sm { padding: 6px 14px; font-size: 14px; }
+
+    /* Accroche */
+    .hero { position: relative; min-height: min(88vh, 820px); display: flex; align-items: flex-end; isolation: isolate; }
+    .hero-bg { position: absolute; inset: 0; z-index: -1; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+    .hero-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(13, 17, 23, .92) 0%, rgba(13, 17, 23, .6) 45%, rgba(13, 17, 23, .1) 75%),
+        linear-gradient(0deg, var(--bg) 0%, rgba(13, 17, 23, 0) 40%);
+    }
+    .hero .wrap { width: 100%; padding-top: 80px; padding-bottom: 48px; }
+    .kicker { margin: 0 0 14px; font: 600 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: #9fdcfb; }
+    h1 { margin: 0; max-width: 19ch; font-size: clamp(32px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -.02em; }
+    h1 br.desk { display: none; }
+    @media (min-width: 1000px) {
+      h1 { max-width: none; font-size: clamp(44px, 3.9vw, 58px); }
+      h1 br.desk { display: inline; }
+    }
+    .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p.lead { max-width: 560px; margin: 20px 0 28px; font-size: 18px; color: #c9d6e3; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 720px; margin-top: 44px; }
+    .stat { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(13, 17, 23, .7); backdrop-filter: blur(6px); }
+    .stat b { display: block; font: 700 26px/1.1 var(--mono); }
+    .stat span { font: 600 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    .eyebrow { margin: 0 0 10px; font: 600 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--green); }
+    h2 { margin: 0 0 14px; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -.01em; }
+    .sub { max-width: 640px; margin: 0 0 40px; color: var(--muted); font-size: 17px; }
+
+    /* Univers */
+    .uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .use {
+      position: relative; padding: 22px; border: 1px solid var(--line); border-radius: 14px;
+      background: linear-gradient(180deg, var(--panel), var(--bg));
+      transition: border-color .2s, transform .2s;
+    }
+    .use:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .use .num { font: 600 12px var(--mono); color: var(--muted); }
+    .use h3 { margin: 6px 0 8px; font-size: 21px; }
+    .use p { margin: 0 0 14px; color: #c0ccd8; font-size: 15px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .chips li { padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; font: 600 11px/1.6 var(--mono); letter-spacing: .06em; color: #9fdcfb; }
+
+    /* Vidéo */
+    .video-try { margin: 18px 0 0; color: var(--muted); font-size: 16px; }
+    .video-try a { color: var(--accent); font-weight: 600; }
+    .video-box { position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); aspect-ratio: 16 / 9; }
+    .video-box iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; background: #000; }
+
+    /* Galerie */
+    .gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+    .shot { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+    .shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .shot figcaption { padding: 14px 16px 16px; }
+    .shot figcaption b { display: block; margin-bottom: 4px; }
+    .shot figcaption span { color: var(--muted); font-size: 14px; }
+    .shot.big { grid-column: span 3; }
+    .shot.mid { grid-column: span 2; }
+
+    /* Sources */
+    .sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .src { padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .src b { display: block; margin-bottom: 4px; }
+    .src span { color: var(--muted); font-size: 14px; }
+    .src code { font: 12px var(--mono); color: #c9d6e3; }
+    .marquee { margin-top: 40px; overflow: hidden; border-block: 1px solid var(--line); padding: 14px 0; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+    .marquee-track { display: flex; gap: 40px; width: max-content; animation: defile 40s linear infinite; }
+    .marquee-track span { font: 600 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    .marquee-track span::before { content: "◆"; margin-right: 40px; color: var(--blue); }
+    @keyframes defile { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+    /* Étapes */
+    .how { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: start; }
+    .steps { counter-reset: s; margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+    .steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 4px 16px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .steps li::before { content: counter(s, decimal-leading-zero); grid-row: span 2; font: 700 28px/1 var(--mono); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .steps b { font-size: 18px; }
+    .steps span { color: var(--muted); font-size: 15px; }
+
+    /* Atouts */
+    .perks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .perk { padding: 20px; border-left: 2px solid; border-image: var(--grad) 1; background: linear-gradient(90deg, rgba(30, 155, 255, .06), transparent); }
+    .perk b { display: block; margin-bottom: 6px; font-size: 17px; }
+    .perk span { color: var(--muted); font-size: 15px; }
+
+    /* Final */
+    .final { text-align: center; padding: 100px 0; background: radial-gradient(ellipse at 50% 0%, rgba(30, 155, 255, .18), transparent 60%), radial-gradient(ellipse at 50% 100%, rgba(61, 220, 90, .1), transparent 60%); border-top: 1px solid var(--line); }
+    .final h2 { margin-inline: auto; max-width: 18ch; }
+    .final .sub { margin-inline: auto; }
+    .final .cta { justify-content: center; }
+    .price { margin: 0 0 28px; font: 700 clamp(36px, 6vw, 60px)/1 var(--mono); }
+    .price small { display: block; margin-top: 8px; font: 500 14px/1.4 "Segoe UI", system-ui, sans-serif; color: var(--muted); }
+    .donate { margin-top: 26px; color: var(--muted); font-size: 14px; }
+    .donate a { color: var(--text); font-weight: 600; text-decoration: none; margin: 0 6px; white-space: nowrap; }
+    .donate a:hover { color: var(--accent); }
+    footer { padding: 26px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+    footer a { color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .how { grid-template-columns: 1fr; gap: 24px; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .shot.big, .shot.mid { grid-column: span 2; }
+      .nav-links { display: none; }
+      .lang { margin-left: auto; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 16px; }
+      .nav { padding: 10px 16px; gap: 10px; }
+      .nav .btn-sm { display: none; }
+      .brand { min-width: 0; font-size: 14px; }
+      .lang { flex-shrink: 0; }
+      section { padding: 64px 0; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .hero-bg::after { background: linear-gradient(0deg, var(--bg) 10%, rgba(13, 17, 23, .75) 60%, rgba(13, 17, 23, .4)); }
+      .cta .btn { width: 100%; justify-content: center; }
+      .steps li { grid-template-columns: 40px 1fr; padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top"><img src="logo/telemetry-overlay-icon.svg" alt="" width="32" height="32">Telemetry Overlay</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#usages"><span lang="fr">Usages</span><span lang="en">Uses</span><span lang="es">Usos</span><span lang="de">Einsatz</span><span lang="pt">Usos</span></a>
+      <a href="#galerie"><span lang="fr">Rendu</span><span lang="en">Results</span><span lang="es">Resultado</span><span lang="de">Ergebnis</span><span lang="pt">Resultado</span></a>
+      <a href="#sources"><span lang="fr">Sources</span><span lang="en">Sources</span><span lang="es">Fuentes</span><span lang="de">Quellen</span><span lang="pt">Fontes</span></a>
+      <a href="#comment"><span lang="fr">Comment ça marche</span><span lang="en">How it works</span><span lang="es">Cómo funciona</span><span lang="de">So funktioniert's</span><span lang="pt">Como funciona</span></a>
+      <a href="guide.html">Guide</a>
+    </nav>
+    <div class="lang" data-lang-menu aria-label="Langue / Language">
+      <button type="button" data-set-lang="fr">FR</button>
+      <button type="button" data-set-lang="en">EN</button>
+      <button type="button" data-set-lang="es">ES</button>
+      <button type="button" data-set-lang="de">DE</button>
+      <button type="button" data-set-lang="pt">PT</button>
+    </div>
+    <a class="btn btn-main btn-sm" href="./"><span lang="fr">Ouvrir l'appli</span><span lang="en">Open the app</span><span lang="es">Abrir la app</span><span lang="de">App öffnen</span><span lang="pt">Abrir o app</span></a>
+  </header>
+
+  <main id="top">
+    <!-- Accroche -->
+    <div class="hero">
+      <div class="hero-bg"><img src="presentation/pres1.jpg" alt="" width="1400" height="792" fetchpriority="high"></div>
+      <div class="wrap">
+        <p class="kicker"><span lang="fr">Gratuit · dans le navigateur · 100 % local</span><span lang="en">Free · in the browser · 100% local</span><span lang="es">Gratis · en el navegador · 100 % local</span><span lang="de">Kostenlos · im Browser · 100 % lokal</span><span lang="pt">Grátis · no navegador · 100% local</span></p>
+        <h1 lang="fr">La télémétrie de ton vol, ta rando,<br class="desk"> ta sortie vélo ou moto…<br class="desk"> <span class="grad-text">incrustée dans ta vidéo.</span></h1>
+        <h1 lang="en">The telemetry of your flight, hike,<br class="desk"> bike or motorbike ride…<br class="desk"> <span class="grad-text">overlaid on your video.</span></h1>
+        <h1 lang="es">La telemetría de tu vuelo, tu ruta a pie,<br class="desk"> tu salida en bici o en moto…<br class="desk"> <span class="grad-text">superpuesta en tu vídeo.</span></h1>
+        <h1 lang="de">Die Telemetrie deines Flugs, deiner Wanderung,<br class="desk"> deiner Rad- oder Motorradtour…<br class="desk"> <span class="grad-text">eingeblendet in dein Video.</span></h1>
+        <h1 lang="pt">A telemetria do seu voo, sua trilha,<br class="desk"> seu passeio de bike ou de moto…<br class="desk"> <span class="grad-text">sobreposta no seu vídeo.</span></h1>
+        <p class="lead" lang="fr">Altitude, vitesse, cardio, batterie, liaison radio, gaz, horizon, carte et trajet rejoué en 3D sur le relief réel : Telemetry Overlay incruste la télémétrie de ta radio, de ton contrôleur de vol, de ton drone DJI, de tes lunettes, de ta caméra, de ta montre GPS ou des instruments de ton bateau sur ta vidéo. Rien à installer, rien à envoyer.</p>
+        <p class="lead" lang="en">Altitude, speed, heart rate, battery, radio link, throttle, horizon, map and the route replayed in 3D over real terrain: Telemetry Overlay overlays the telemetry from your radio, flight controller, DJI drone, goggles, camera, GPS watch or boat instruments onto your video. Nothing to install, nothing to upload.</p>
+        <p class="lead" lang="es">Altitud, velocidad, pulso, batería, enlace de radio, gas, horizonte, mapa y el recorrido reproducido en 3D sobre el relieve real: Telemetry Overlay superpone en tu vídeo la telemetría de tu radio, tu controladora de vuelo, tu dron DJI, tus gafas, tu cámara, tu reloj GPS o los instrumentos de tu barco. Nada que instalar, nada que enviar.</p>
+        <p class="lead" lang="de">Höhe, Geschwindigkeit, Puls, Akku, Funkverbindung, Gas, Horizont, Karte und die Strecke in 3D über echtem Gelände: Telemetry Overlay blendet die Telemetrie deiner Funke, deines Flugcontrollers, deiner DJI-Drohne, deiner Brille, deiner Kamera, deiner GPS-Uhr oder deiner Bootsinstrumente in dein Video ein. Nichts zu installieren, nichts hochzuladen.</p>
+        <p class="lead" lang="pt">Altitude, velocidade, frequência cardíaca, bateria, link de rádio, acelerador, horizonte, mapa e o trajeto reproduzido em 3D sobre o relevo real: o Telemetry Overlay sobrepõe no seu vídeo a telemetria do seu rádio, da sua controladora de voo, do seu drone DJI, dos seus óculos, da sua câmera, do seu relógio GPS ou dos instrumentos do seu barco. Nada para instalar, nada para enviar.</p>
+        <div class="cta">
+          <a class="btn btn-main" href="./"><span lang="fr">▶ Ouvrir l'application, c'est gratuit</span><span lang="en">▶ Open the app, it's free</span><span lang="es">▶ Abrir la aplicación, es gratis</span><span lang="de">▶ App öffnen, kostenlos</span><span lang="pt">▶ Abrir o aplicativo, é grátis</span></a>
+          <a class="btn btn-ghost" href="#video"><span lang="fr">Voir la vidéo de présentation</span><span lang="en">Watch the intro video</span><span lang="es">Ver el vídeo de presentación</span><span lang="de">Vorstellungsvideo ansehen</span><span lang="pt">Ver o vídeo de apresentação</span></a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>20+</b><span lang="fr">Formats de log</span><span lang="en">Log formats</span><span lang="es">Formatos de log</span><span lang="de">Log-Formate</span><span lang="pt">Formatos de log</span></div>
+          <div class="stat"><b>4K</b><span lang="fr">Export</span><span lang="en">Export</span><span lang="es">Exportación</span><span lang="de">Export</span><span lang="pt">Exportação</span></div>
+          <div class="stat"><b>3D</b><span lang="fr">Relief réel</span><span lang="en">Real terrain</span><span lang="es">Relieve real</span><span lang="de">Echtes Gelände</span><span lang="pt">Relevo real</span></div>
+          <div class="stat"><b>0 €</b><span lang="fr">Sans compte</span><span lang="en">No account</span><span lang="es">Sin cuenta</span><span lang="de">Ohne Konto</span><span lang="pt">Sem conta</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Usages -->
+    <section id="usages">
+      <div class="wrap">
+        <p class="eyebrow"><span lang="fr">Quatre univers, un seul outil</span><span lang="en">Four worlds, one tool</span><span lang="es">Cuatro mundos, una sola herramienta</span><span lang="de">Vier Welten, ein Werkzeug</span><span lang="pt">Quatro mundos, uma só ferramenta</span></p>
+        <h2 lang="fr">De l'aile volante au vélo, la même appli.</h2>
+        <h2 lang="en">From flying wing to bike, the same app.</h2>
+        <h2 lang="es">Del ala volante a la bici, la misma app.</h2>
+        <h2 lang="de">Vom Nurflügler bis zum Fahrrad, dieselbe App.</h2>
+        <h2 lang="pt">Da asa voadora à bike, o mesmo app.</h2>
+        <p class="sub" lang="fr">Les logs sont lus tels quels, sans conversion préalable. Ce qui s'affiche dépend de ce que ton log contient.</p>
+        <p class="sub" lang="en">Logs are read as is, with no prior conversion. What you can show depends on what your log holds.</p>
+        <p class="sub" lang="es">Los logs se leen tal cual, sin conversión previa. Lo que se muestra depende de lo que contiene tu log.</p>
+        <p class="sub" lang="de">Logs werden so gelesen, wie sie sind, ohne vorherige Umwandlung. Was angezeigt werden kann, hängt davon ab, was dein Log enthält.</p>
+        <p class="sub" lang="pt">Os logs são lidos como estão, sem conversão prévia. O que aparece depende do que o seu log contém.</p>
+        <div class="uses">
+          <article class="use">
+            <span class="num">01</span>
+            <h3 lang="fr">FPV et modèles RC</h3><h3 lang="en">FPV and RC models</h3><h3 lang="es">FPV y modelos RC</h3><h3 lang="de">FPV und RC-Modelle</h3><h3 lang="pt">FPV e modelos RC</h3>
+            <p lang="fr">Log CSV de ta radio EdgeTX, blackbox INAV / Betaflight, log ArduPilot : RSSI, LQ, tension, courant, mAh, manches et horizon vrai.</p>
+            <p lang="en">EdgeTX radio CSV log, INAV / Betaflight blackbox, ArduPilot log: RSSI, LQ, voltage, current, mAh, sticks and true horizon.</p>
+            <p lang="es">Log CSV de tu radio EdgeTX, blackbox INAV / Betaflight, log ArduPilot: RSSI, LQ, tensión, corriente, mAh, sticks y horizonte real.</p>
+            <p lang="de">CSV-Log deiner EdgeTX-Funke, INAV- / Betaflight-Blackbox, ArduPilot-Log: RSSI, LQ, Spannung, Strom, mAh, Sticks und echter Horizont.</p>
+            <p lang="pt">Log CSV do seu rádio EdgeTX, blackbox INAV / Betaflight, log ArduPilot: RSSI, LQ, tensão, corrente, mAh, sticks e horizonte real.</p>
+            <ul class="chips"><li>RSSI</li><li>LQ</li><li>V</li><li>mAh</li><li lang="fr">MANCHES</li><li lang="en">STICKS</li><li lang="es">STICKS</li><li lang="de">STICKS</li><li lang="pt">STICKS</li></ul>
+          </article>
+          <article class="use">
+            <span class="num">02</span>
+            <h3 lang="fr">Drones DJI</h3><h3 lang="en">DJI drones</h3><h3 lang="es">Drones DJI</h3><h3 lang="de">DJI-Drohnen</h3><h3 lang="pt">Drones DJI</h3>
+            <p lang="fr">La télémétrie du MP4 lui-même, le fichier .SRT ou le FlightRecord .txt : altitude, vitesse, cap, batterie, et le vol rejoué en 3D.</p>
+            <p lang="en">Telemetry from the MP4 itself, the .SRT file or the FlightRecord .txt: altitude, speed, heading, battery, and the flight replayed in 3D.</p>
+            <p lang="es">La telemetría del propio MP4, el archivo .SRT o el FlightRecord .txt: altitud, velocidad, rumbo, batería, y el vuelo reproducido en 3D.</p>
+            <p lang="de">Die Telemetrie aus dem MP4 selbst, die .SRT-Datei oder der FlightRecord .txt: Höhe, Geschwindigkeit, Kurs, Akku, und der Flug in 3D nachgespielt.</p>
+            <p lang="pt">A telemetria do próprio MP4, o arquivo .SRT ou o FlightRecord .txt: altitude, velocidade, rumo, bateria, e o voo reproduzido em 3D.</p>
+            <ul class="chips"><li>ALT</li><li>KM/H</li><li lang="fr">CAP</li><li lang="en">HDG</li><li lang="es">RUMBO</li><li lang="de">KURS</li><li lang="pt">RUMO</li><li>3D</li><li>SRT</li></ul>
+          </article>
+          <article class="use">
+            <span class="num">03</span>
+            <h3 lang="fr">Lunettes et OSD</h3><h3 lang="en">Goggles and OSD</h3><h3 lang="es">Gafas y OSD</h3><h3 lang="de">Brillen und OSD</h3><h3 lang="pt">Óculos e OSD</h3>
+            <p lang="fr">Le fichier .osd des lunettes Walksnail ou DJI (WTFOS) est redessiné avec ses polices, et combiné aux jauges d'un log de vol.</p>
+            <p lang="en">The .osd file from Walksnail or DJI (WTFOS) goggles is redrawn with its fonts, and combined with gauges from a flight log.</p>
+            <p lang="es">El archivo .osd de las gafas Walksnail o DJI (WTFOS) se redibuja con sus fuentes y se combina con los indicadores de un log de vuelo.</p>
+            <p lang="de">Die .osd-Datei der Walksnail- oder DJI-Brille (WTFOS) wird mit ihren Schriften neu gezeichnet und mit den Anzeigen eines Flug-Logs kombiniert.</p>
+            <p lang="pt">O arquivo .osd dos óculos Walksnail ou DJI (WTFOS) é redesenhado com suas fontes e combinado com os indicadores de um log de voo.</p>
+            <ul class="chips"><li>OSD</li><li>WALKSNAIL</li><li>WTFOS</li><li lang="fr">LIAISON</li><li lang="en">LINK</li><li lang="es">ENLACE</li><li lang="de">LINK</li><li lang="pt">LINK</li></ul>
+          </article>
+          <article class="use">
+            <span class="num">04</span>
+            <h3 lang="fr">Caméras et sports</h3><h3 lang="en">Cameras and sports</h3><h3 lang="es">Cámaras y deportes</h3><h3 lang="de">Kameras und Sport</h3><h3 lang="pt">Câmeras e esportes</h3>
+            <p lang="fr">GoPro, Insta360, Sony, Garmin VIRB, montre en FIT, TCX ou GPX : vélo, course à pied, natation, ski, voile, parapente. Vitesse, allure, dénivelé, cardio, puissance, SWOLF, vent.</p>
+            <p lang="en">GoPro, Insta360, Sony, Garmin VIRB, watch as FIT, TCX or GPX: cycling, running, swimming, skiing, sailing, paragliding. Speed, pace, elevation, heart rate, power, SWOLF, wind.</p>
+            <p lang="es">GoPro, Insta360, Sony, Garmin VIRB, reloj en FIT, TCX o GPX: ciclismo, running, natación, esquí, vela, parapente. Velocidad, ritmo, desnivel, pulso, potencia, SWOLF, viento.</p>
+            <p lang="de">GoPro, Insta360, Sony, Garmin VIRB, Uhr als FIT, TCX oder GPX: Radfahren, Laufen, Schwimmen, Ski, Segeln, Gleitschirm. Geschwindigkeit, Pace, Höhenmeter, Puls, Leistung, SWOLF, Wind.</p>
+            <p lang="pt">GoPro, Insta360, Sony, Garmin VIRB, relógio em FIT, TCX ou GPX: ciclismo, corrida, natação, esqui, vela, parapente. Velocidade, ritmo, desnível, frequência cardíaca, potência, SWOLF, vento.</p>
+            <ul class="chips"><li>GPS</li><li>BPM</li><li>W</li><li lang="fr">ALLURE</li><li lang="en">PACE</li><li lang="es">RITMO</li><li lang="de">PACE</li><li lang="pt">RITMO</li><li>D+</li><li>SWOLF</li><li>VMG</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vidéo -->
+    <section id="video" style="padding-top:0">
+      <div class="wrap">
+        <p class="eyebrow"><span lang="fr">Le film en quelques minutes</span><span lang="en">The film in a few minutes</span><span lang="es">La película en unos minutos</span><span lang="de">Der Film in wenigen Minuten</span><span lang="pt">O filme em poucos minutos</span></p>
+        <h2 lang="fr">Ta caméra a tout vu. Montre-le.</h2>
+        <h2 lang="en">Your camera saw it all. Show it.</h2>
+        <h2 lang="es">Tu cámara lo vio todo. Muéstralo.</h2>
+        <h2 lang="de">Deine Kamera hat alles gesehen. Zeig es.</h2>
+        <h2 lang="pt">Sua câmera viu tudo. Mostre.</h2>
+        <p class="sub" lang="fr">De l'import des fichiers à l'export de la vidéo finale, en passant par la synchro automatique et l'OSD des lunettes redessiné.</p>
+        <p class="sub" lang="en">From importing the files to exporting the final video, with automatic sync and the redrawn goggle OSD along the way.</p>
+        <p class="sub" lang="es">De la importación de los archivos a la exportación del vídeo final, pasando por la sincronización automática y el OSD de las gafas redibujado.</p>
+        <p class="sub" lang="de">Vom Import der Dateien bis zum Export des fertigen Videos, mit automatischer Synchronisation und neu gezeichnetem Brillen-OSD.</p>
+        <p class="sub" lang="pt">Da importação dos arquivos à exportação do vídeo final, passando pela sincronização automática e o OSD dos óculos redesenhado.</p>
+        <div class="video-box">
+          <!-- Vidéo hébergée sur YouTube (anglaise pour toutes les langues) : lecteur affiché directement,
+               avec sa miniature et son bouton play, chargé quand la section approche (loading="lazy") -->
+          <iframe src="https://www.youtube-nocookie.com/embed/WbVDQ5K0g-s?rel=0&amp;modestbranding=1" title="Telemetry Overlay"
+            loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <p class="video-try" lang="fr">Pas de vidéo sous la main ? <a href="./#exemple">Essaie l'appli avec la minute de vol de la vidéo →</a> (lunettes Walksnail Avatar + OSD INAV, 12 Mo)</p>
+        <p class="video-try" lang="en">No footage at hand? <a href="./#exemple">Try the app with the minute of flight from the video →</a> (Walksnail Avatar goggles + INAV OSD, 12 MB)</p>
+        <p class="video-try" lang="es">¿No tienes un vídeo a mano? <a href="./#exemple">Prueba la app con el minuto de vuelo del vídeo →</a> (gafas Walksnail Avatar + OSD INAV, 12 MB)</p>
+        <p class="video-try" lang="de">Kein Video zur Hand? <a href="./#exemple">Probier die App mit der Flugminute aus dem Video aus →</a> (Walksnail-Avatar-Brille + INAV-OSD, 12 MB)</p>
+        <p class="video-try" lang="pt">Sem vídeo à mão? <a href="./#exemple">Experimente o app com o minuto de voo do vídeo →</a> (óculos Walksnail Avatar + OSD INAV, 12 MB)</p>
+      </div>
+    </section>
+
+    <!-- Galerie -->
+    <section id="galerie" style="padding-top:0">
+      <div class="wrap">
+        <p class="eyebrow"><span lang="fr">Ce que ça donne</span><span lang="en">What you get</span><span lang="es">El resultado</span><span lang="de">Das Ergebnis</span><span lang="pt">O resultado</span></p>
+        <h2 lang="fr">Des jauges nettes. Un vol qui survole le vrai terrain.</h2>
+        <h2 lang="en">Sharp gauges. A flight over the real terrain.</h2>
+        <h2 lang="es">Indicadores nítidos. Un vuelo sobre el terreno real.</h2>
+        <h2 lang="de">Scharfe Anzeigen. Ein Flug über echtem Gelände.</h2>
+        <h2 lang="pt">Indicadores nítidos. Um voo sobre o terreno real.</h2>
+        <p class="sub" lang="fr">Chaque jauge se glisse où tu veux dans l'aperçu, se redimensionne à la molette et prend son propre style.</p>
+        <p class="sub" lang="en">Drag each gauge anywhere in the preview, resize it with the mouse wheel and give it its own style.</p>
+        <p class="sub" lang="es">Arrastra cada indicador a donde quieras en la vista previa, cambia su tamaño con la rueda del ratón y dale su propio estilo.</p>
+        <p class="sub" lang="de">Zieh jede Anzeige an die gewünschte Stelle der Vorschau, ändere ihre Größe mit dem Mausrad und gib ihr einen eigenen Stil.</p>
+        <p class="sub" lang="pt">Arraste cada indicador para onde quiser na pré-visualização, redimensione com a roda do mouse e dê a ele seu próprio estilo.</p>
+        <div class="gallery">
+          <figure class="shot big">
+            <img src="presentation/pres1.jpg" alt="Vidéo d'avion RC avec compteur de vitesse, cap, mini-carte satellite et bandeau de télémétrie" loading="lazy" width="1400" height="792">
+            <figcaption><b lang="fr">Jauges incrustées</b><b lang="en">Overlaid gauges</b><b lang="es">Indicadores superpuestos</b><b lang="de">Eingeblendete Anzeigen</b><b lang="pt">Indicadores sobrepostos</b>
+              <span lang="fr">Compteur à aiguille, bande de cap, mini-carte satellite et bandeau de valeurs.</span>
+              <span lang="en">Needle gauge, heading tape, satellite mini-map and value strip.</span>
+              <span lang="es">Indicador de aguja, cinta de rumbo, minimapa satélite y banda de valores.</span>
+              <span lang="de">Zeigerinstrument, Kursband, Satelliten-Minikarte und Werteleiste.</span>
+              <span lang="pt">Mostrador de ponteiro, fita de rumo, minimapa de satélite e faixa de valores.</span></figcaption>
+          </figure>
+          <figure class="shot big">
+            <img src="presentation/pres2.jpg" alt="Vue 3D du vol sur relief réel avec rideau de trajectoire et statistiques" loading="lazy" width="965" height="545">
+            <figcaption><b lang="fr">Vue 3D sur relief réel</b><b lang="en">3D view over real terrain</b><b lang="es">Vista 3D sobre el relieve real</b><b lang="de">3D-Ansicht über echtem Gelände</b><b lang="pt">Vista 3D sobre o relevo real</b>
+              <span lang="fr">Le vol rejoué en plein écran, caméra derrière l'appareil, photo satellite et rideau de trajectoire.</span>
+              <span lang="en">The flight replayed full screen, chase camera, satellite photo and track curtain.</span>
+              <span lang="es">El vuelo reproducido a pantalla completa, cámara de persecución, foto satélite y cortina de trayectoria.</span>
+              <span lang="de">Der Flug im Vollbild nachgespielt, Verfolgerkamera, Satellitenfoto und Spurvorhang.</span>
+              <span lang="pt">O voo reproduzido em tela cheia, câmera de perseguição, foto de satélite e cortina de trajetória.</span></figcaption>
+          </figure>
+          <figure class="shot mid">
+            <img src="captures/jauges.png" alt="Panneau des jauges avec horizon artificiel, boussole et mini-carte" loading="lazy" width="1600" height="1000">
+            <figcaption><b lang="fr">Horizon, boussole, carte</b><b lang="en">Horizon, compass, map</b><b lang="es">Horizonte, brújula, mapa</b><b lang="de">Horizont, Kompass, Karte</b><b lang="pt">Horizonte, bússola, mapa</b>
+              <span lang="fr">Valeur, graphe, cadran, barre ou bande verticale, en 8 zones ou position libre.</span>
+              <span lang="en">Value, graph, dial, bar or vertical tape, in 8 zones or free position.</span>
+              <span lang="es">Valor, gráfica, esfera, barra o cinta vertical, en 8 zonas o posición libre.</span>
+              <span lang="de">Wert, Diagramm, Rundinstrument, Balken oder senkrechtes Band, in 8 Zonen oder frei platziert.</span>
+              <span lang="pt">Valor, gráfico, mostrador, barra ou fita vertical, em 8 zonas ou posição livre.</span></figcaption>
+          </figure>
+          <figure class="shot mid">
+            <img src="captures/synchro.png" alt="Panneau de synchronisation vidéo / log" loading="lazy" width="1600" height="1000">
+            <figcaption><b lang="fr">Synchro automatique</b><b lang="en">Automatic sync</b><b lang="es">Sincronización automática</b><b lang="de">Automatische Synchronisation</b><b lang="pt">Sincronização automática</b>
+              <span lang="fr">Au son des moteurs ou au mouvement de l'image ; instantanée avec DJI, GoPro, Insta360.</span>
+              <span lang="en">By motor sound or image motion; instant with DJI, GoPro, Insta360.</span>
+              <span lang="es">Por el sonido del motor o el movimiento de la imagen; instantánea con DJI, GoPro, Insta360.</span>
+              <span lang="de">Über das Motorgeräusch oder die Bildbewegung; sofort bei DJI, GoPro, Insta360.</span>
+              <span lang="pt">Pelo som do motor ou pelo movimento da imagem; instantânea com DJI, GoPro, Insta360.</span></figcaption>
+          </figure>
+          <figure class="shot mid">
+            <img src="captures/interface.png" alt="L'application avec la vidéo, le graphe du log et la frise des coupes" loading="lazy" width="1600" height="1000">
+            <figcaption><b lang="fr">Un vrai petit monteur</b><b lang="en">A real little editor</b><b lang="es">Un verdadero pequeño editor</b><b lang="de">Ein echter kleiner Editor</b><b lang="pt">Um verdadeiro pequeno editor</b>
+              <span lang="fr">Coupes, fondus, musique avec forme d'onde, export recadré 9:16, 1:1 ou 4:5 pour les réseaux, courbes du vol dans l'Analyzer.</span>
+              <span lang="en">Cuts, fades, music with waveform, 9:16, 1:1 or 4:5 export for social media, flight graphs in the Analyzer.</span>
+              <span lang="es">Cortes, fundidos, música con forma de onda, exportación 9:16, 1:1 o 4:5 para redes sociales, gráficas de vuelo en el Analyzer.</span>
+              <span lang="de">Schnitte, Überblendungen, Musik mit Wellenform, Export in 9:16, 1:1 oder 4:5 für soziale Netzwerke, Flugdiagramme im Analyzer.</span>
+              <span lang="pt">Cortes, fades, música com forma de onda, exportação 9:16, 1:1 ou 4:5 para redes sociais, gráficos de voo no Analyzer.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section id="sources" style="padding-top:0">
+      <div class="wrap">
+        <p class="eyebrow"><span lang="fr">Sources lues</span><span lang="en">Supported sources</span><span lang="es">Fuentes compatibles</span><span lang="de">Unterstützte Quellen</span><span lang="pt">Fontes compatíveis</span></p>
+        <h2 lang="fr">D'où viennent tes données ?</h2>
+        <h2 lang="en">Where does your data come from?</h2>
+        <h2 lang="es">¿De dónde vienen tus datos?</h2>
+        <h2 lang="de">Woher kommen deine Daten?</h2>
+        <h2 lang="pt">De onde vêm os seus dados?</h2>
+        <p class="sub" lang="fr">Glisse le fichier, l'appli reconnaît le format. Aucune conversion, aucun logiciel tiers.</p>
+        <p class="sub" lang="en">Drop the file, the app recognizes the format. No conversion, no third-party software.</p>
+        <p class="sub" lang="es">Suelta el archivo, la app reconoce el formato. Sin conversión, sin software de terceros.</p>
+        <p class="sub" lang="de">Datei ablegen, die App erkennt das Format. Keine Umwandlung, keine Fremdsoftware.</p>
+        <p class="sub" lang="pt">Solte o arquivo, o app reconhece o formato. Sem conversão, sem software de terceiros.</p>
+        <div class="sources">
+          <div class="src"><b>EdgeTX</b><span lang="fr">Le CSV du dossier <code>LOGS</code> de la carte SD de ta radio.</span><span lang="en">The CSV from your radio's SD card <code>LOGS</code> folder.</span><span lang="es">El CSV de la carpeta <code>LOGS</code> de la tarjeta SD de tu radio.</span><span lang="de">Die CSV aus dem Ordner <code>LOGS</code> der SD-Karte deiner Funke.</span><span lang="pt">O CSV da pasta <code>LOGS</code> do cartão SD do seu rádio.</span></div>
+          <div class="src"><b>ArduPilot · MAVLink</b><span lang="fr">DataFlash <code>.bin</code> / <code>.log</code>, ou <code>.tlog</code> / <code>.rlog</code> de la station sol.</span><span lang="en">DataFlash <code>.bin</code> / <code>.log</code>, or ground station <code>.tlog</code> / <code>.rlog</code>.</span><span lang="es">DataFlash <code>.bin</code> / <code>.log</code>, o <code>.tlog</code> / <code>.rlog</code> de la estación de tierra.</span><span lang="de">DataFlash <code>.bin</code> / <code>.log</code> oder <code>.tlog</code> / <code>.rlog</code> der Bodenstation.</span><span lang="pt">DataFlash <code>.bin</code> / <code>.log</code>, ou <code>.tlog</code> / <code>.rlog</code> da estação de solo.</span></div>
+          <div class="src"><b>INAV · Betaflight</b><span lang="fr">Blackbox brute <code>.TXT</code> / <code>.BBL</code> ou exportée en CSV.</span><span lang="en">Raw <code>.TXT</code> / <code>.BBL</code> blackbox or exported CSV.</span><span lang="es">Blackbox en bruto <code>.TXT</code> / <code>.BBL</code> o CSV exportado.</span><span lang="de">Rohe Blackbox <code>.TXT</code> / <code>.BBL</code> oder exportierte CSV.</span><span lang="pt">Blackbox bruta <code>.TXT</code> / <code>.BBL</code> ou CSV exportado.</span></div>
+          <div class="src"><b>DJI</b><span lang="fr">La vidéo MP4 elle-même, le <code>.SRT</code> ou le FlightRecord <code>.txt</code>.</span><span lang="en">The MP4 video itself, the <code>.SRT</code> or the FlightRecord <code>.txt</code>.</span><span lang="es">El propio vídeo MP4, el <code>.SRT</code> o el FlightRecord <code>.txt</code>.</span><span lang="de">Das MP4-Video selbst, die <code>.SRT</code> oder der FlightRecord <code>.txt</code>.</span><span lang="pt">O próprio vídeo MP4, o <code>.SRT</code> ou o FlightRecord <code>.txt</code>.</span></div>
+          <div class="src"><b>Walksnail · DJI WTFOS</b><span lang="fr">L'OSD des lunettes <code>.osd</code> et le <code>.SRT</code> de liaison.</span><span lang="en">Goggle OSD <code>.osd</code> and link <code>.SRT</code>.</span><span lang="es">OSD de las gafas <code>.osd</code> y <code>.SRT</code> del enlace.</span><span lang="de">Brillen-OSD <code>.osd</code> und Link-<code>.SRT</code>.</span><span lang="pt">OSD dos óculos <code>.osd</code> e <code>.SRT</code> do link.</span></div>
+          <div class="src"><b>GoPro</b><span lang="fr">Le GPS et les capteurs GPMF déjà dans ton MP4 (HERO5 et suivantes).</span><span lang="en">GPS and GPMF sensors already in your MP4 (HERO5 and later).</span><span lang="es">GPS y sensores GPMF ya presentes en tu MP4 (HERO5 y posteriores).</span><span lang="de">GPS und GPMF-Sensoren, die schon in deinem MP4 stecken (ab HERO5).</span><span lang="pt">GPS e sensores GPMF já presentes no seu MP4 (HERO5 e posteriores).</span></div>
+          <div class="src"><b>Insta360</b><span lang="fr">Le GPS et le gyroscope du <code>.insv</code> / <code>.mp4</code> original.</span><span lang="en">GPS and gyro from the original <code>.insv</code> / <code>.mp4</code>.</span><span lang="es">GPS y giroscopio del <code>.insv</code> / <code>.mp4</code> original.</span><span lang="de">GPS und Gyro aus der Original-<code>.insv</code> / <code>.mp4</code>.</span><span lang="pt">GPS e giroscópio do <code>.insv</code> / <code>.mp4</code> original.</span></div>
+          <div class="src"><b>Garmin · Wahoo · Strava</b><span lang="fr">Activité <code>.FIT</code>, <code>.TCX</code> ou trace <code>.GPX</code>.</span><span lang="en"><code>.FIT</code>, <code>.TCX</code> activity or <code>.GPX</code> track.</span><span lang="es">Actividad <code>.FIT</code>, <code>.TCX</code> o track <code>.GPX</code>.</span><span lang="de">Aktivität als <code>.FIT</code>, <code>.TCX</code> oder Track als <code>.GPX</code>.</span><span lang="pt">Atividade <code>.FIT</code>, <code>.TCX</code> ou trilha <code>.GPX</code>.</span></div>
+          <div class="src"><b lang="fr">Chronos de circuit</b><b lang="en">Lap timers</b><b lang="es">Cronómetros de vuelta</b><b lang="de">Rundenzeitmesser</b><b lang="pt">Cronômetros de volta</b><span lang="fr">RaceChrono, AiM (CSV Race Studio), VBOX <code>.vbo</code>, Harry's LapTimer, TrackAddict, RaceBox, NMEA : un marqueur par tour.</span><span lang="en">RaceChrono, AiM (Race Studio CSV), VBOX <code>.vbo</code>, Harry's LapTimer, TrackAddict, RaceBox, NMEA: one marker per lap.</span><span lang="es">RaceChrono, AiM (CSV de Race Studio), VBOX <code>.vbo</code>, Harry's LapTimer, TrackAddict, RaceBox, NMEA: un marcador por vuelta.</span><span lang="de">RaceChrono, AiM (Race-Studio-CSV), VBOX <code>.vbo</code>, Harry's LapTimer, TrackAddict, RaceBox, NMEA: eine Markierung pro Runde.</span><span lang="pt">RaceChrono, AiM (CSV do Race Studio), VBOX <code>.vbo</code>, Harry's LapTimer, TrackAddict, RaceBox, NMEA: um marcador por volta.</span></div>
+          <div class="src"><b lang="fr">Voile · parapente</b><b lang="en">Sailing · paragliding</b><b lang="es">Vela · parapente</b><b lang="de">Segeln · Gleitschirm</b><b lang="pt">Vela · parapente</b><span lang="fr">Instruments de bord NMEA 0183 (vent, cap, profondeur, VMG) et traces <code>.IGC</code> (XCTrack, Flymaster, SeeYou).</span><span lang="en">NMEA 0183 boat instruments (wind, heading, depth, VMG) and <code>.IGC</code> tracks (XCTrack, Flymaster, SeeYou).</span><span lang="es">Instrumentos de barco NMEA 0183 (viento, rumbo, profundidad, VMG) y tracks <code>.IGC</code> (XCTrack, Flymaster, SeeYou).</span><span lang="de">NMEA-0183-Bootsinstrumente (Wind, Kurs, Tiefe, VMG) und <code>.IGC</code>-Tracks (XCTrack, Flymaster, SeeYou).</span><span lang="pt">Instrumentos de barco NMEA 0183 (vento, rumo, profundidade, VMG) e trilhas <code>.IGC</code> (XCTrack, Flymaster, SeeYou).</span></div>
+          <div class="src"><b>Sony · Garmin VIRB</b><span lang="fr">Le GPS des MP4 Sony ou leurs <code>.LOG</code> (expérimental) ; le FIT de la VIRB, calé d'office sur la vidéo.</span><span lang="en">GPS from Sony MP4s or their <code>.LOG</code> files (experimental); the VIRB's FIT, synced to the video out of the box.</span><span lang="es">GPS de los MP4 de Sony o de sus archivos <code>.LOG</code> (experimental); el FIT de la VIRB, sincronizado con el vídeo directamente.</span><span lang="de">GPS aus Sony-MP4s oder ihren <code>.LOG</code>-Dateien (experimentell); das FIT der VIRB, direkt mit dem Video synchronisiert.</span><span lang="pt">GPS dos MP4 da Sony ou dos seus arquivos <code>.LOG</code> (experimental); o FIT da VIRB, sincronizado com o vídeo de imediato.</span></div>
+          <div class="src"><b lang="fr">OBD · anciens DJI</b><b lang="en">OBD · older DJI</b><b lang="es">OBD · DJI antiguos</b><b lang="de">OBD · ältere DJI</b><b lang="pt">OBD · DJI antigos</b><span lang="fr">Logs CSV Torque Pro (régime, gaz, PID) et sous-titres intégrés aux MP4 des Phantom, Mavic, Air et Mini 2.</span><span lang="en">Torque Pro CSV logs (RPM, throttle, PIDs) and subtitles embedded in Phantom, Mavic, Air and Mini 2 MP4s.</span><span lang="es">Logs CSV de Torque Pro (RPM, acelerador, PID) y subtítulos integrados en los MP4 de Phantom, Mavic, Air y Mini 2.</span><span lang="de">CSV-Logs von Torque Pro (Drehzahl, Gas, PIDs) und eingebettete Untertitel in MP4s von Phantom, Mavic, Air und Mini 2.</span><span lang="pt">Logs CSV do Torque Pro (RPM, acelerador, PIDs) e legendas embutidas nos MP4 de Phantom, Mavic, Air e Mini 2.</span></div>
+        </div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>EdgeTX CSV</span><span>ArduPilot .bin</span><span>MAVLink .tlog</span><span>INAV blackbox</span><span>DJI SRT</span><span>DJI djmd</span><span>Walksnail .osd</span><span>GoPro GPMF</span><span>Insta360 .insv</span><span>Garmin FIT</span><span>GPX</span><span>RaceChrono</span><span>AiM</span><span>VBOX .vbo</span><span>NMEA 0183</span><span>IGC</span><span>Torque Pro</span><span>Sony rtmd</span><span>Garmin VIRB</span><span>H.264 / H.265 / AV1</span><span>ProRes 4444</span><span>PNG alpha</span><span>9:16 · 1:1 · 4:5</span>
+          <span>EdgeTX CSV</span><span>ArduPilot .bin</span><span>MAVLink .tlog</span><span>INAV blackbox</span><span>DJI SRT</span><span>DJI djmd</span><span>Walksnail .osd</span><span>GoPro GPMF</span><span>Insta360 .insv</span><span>Garmin FIT</span><span>GPX</span><span>RaceChrono</span><span>AiM</span><span>VBOX .vbo</span><span>NMEA 0183</span><span>IGC</span><span>Torque Pro</span><span>Sony rtmd</span><span>Garmin VIRB</span><span>H.264 / H.265 / AV1</span><span>ProRes 4444</span><span>PNG alpha</span><span>9:16 · 1:1 · 4:5</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comment ça marche -->
+    <section id="comment" style="padding-top:0">
+      <div class="wrap how">
+        <div>
+          <p class="eyebrow"><span lang="fr">Comment ça marche</span><span lang="en">How it works</span><span lang="es">Cómo funciona</span><span lang="de">So funktioniert's</span><span lang="pt">Como funciona</span></p>
+          <h2 lang="fr">Trois gestes. Aucun réglage obligatoire.</h2>
+          <h2 lang="en">Three steps. No setting required.</h2>
+          <h2 lang="es">Tres pasos. Ningún ajuste obligatorio.</h2>
+          <h2 lang="de">Drei Schritte. Keine Einstellung nötig.</h2>
+          <h2 lang="pt">Três passos. Nenhum ajuste obrigatório.</h2>
+          <p class="sub" lang="fr">Tout se passe dans ton navigateur : la vidéo et le log ne quittent jamais ton ordinateur. Optimisé pour Chrome et Edge sur ordinateur.</p>
+          <p class="sub" lang="en">Everything runs in your browser: the video and the log never leave your computer. Optimized for desktop Chrome and Edge.</p>
+          <p class="sub" lang="es">Todo ocurre en tu navegador: el vídeo y el log no salen de tu ordenador. Optimizado para Chrome y Edge en ordenador.</p>
+          <p class="sub" lang="de">Alles läuft in deinem Browser: Video und Log verlassen deinen Computer nicht. Optimiert für Chrome und Edge am Computer.</p>
+          <p class="sub" lang="pt">Tudo acontece no seu navegador: o vídeo e o log não saem do seu computador. Otimizado para Chrome e Edge no computador.</p>
+          <a class="btn btn-ghost" href="guide.html"><span lang="fr">📖 Lire le guide complet</span><span lang="en">📖 Read the full guide</span><span lang="es">📖 Leer la guía completa</span><span lang="de">📖 Die vollständige Anleitung lesen</span><span lang="pt">📖 Ler o guia completo</span></a>
+        </div>
+        <ol class="steps">
+          <li lang="fr"><b>Glisse la vidéo et le log</b><span>CSV EdgeTX, blackbox, SRT DJI, MP4 GoPro… La synchro se cale toute seule, au son des moteurs ou au mouvement de l'image.</span></li>
+          <li lang="en"><b>Drop the video and the log</b><span>EdgeTX CSV, blackbox, DJI SRT, GoPro MP4… Sync happens on its own, by motor sound or image motion.</span></li>
+          <li lang="es"><b>Suelta el vídeo y el log</b><span>CSV EdgeTX, blackbox, SRT DJI, MP4 GoPro… La sincronización se hace sola, por el sonido del motor o el movimiento de la imagen.</span></li>
+          <li lang="de"><b>Video und Log ablegen</b><span>EdgeTX-CSV, Blackbox, DJI-SRT, GoPro-MP4… Die Synchronisation erfolgt von selbst, über das Motorgeräusch oder die Bildbewegung.</span></li>
+          <li lang="pt"><b>Solte o vídeo e o log</b><span>CSV EdgeTX, blackbox, SRT DJI, MP4 GoPro… A sincronização acontece sozinha, pelo som do motor ou pelo movimento da imagem.</span></li>
+          <li lang="fr"><b>Choisis tes jauges</b><span>Horizon, boussole, carte satellite, vol 3D, statistiques. Déplace-les dans l'aperçu, change police et couleurs.</span></li>
+          <li lang="en"><b>Pick your gauges</b><span>Horizon, compass, satellite map, 3D flight, statistics. Move them in the preview, change font and colors.</span></li>
+          <li lang="es"><b>Elige tus indicadores</b><span>Horizonte, brújula, mapa satélite, vuelo 3D, estadísticas. Muévelos en la vista previa, cambia la fuente y los colores.</span></li>
+          <li lang="de"><b>Anzeigen auswählen</b><span>Horizont, Kompass, Satellitenkarte, 3D-Flug, Statistiken. Verschieb sie in der Vorschau, ändere Schrift und Farben.</span></li>
+          <li lang="pt"><b>Escolha seus indicadores</b><span>Horizonte, bússola, mapa de satélite, voo 3D, estatísticas. Mova-os na pré-visualização, mude a fonte e as cores.</span></li>
+          <li lang="fr"><b>Exporte</b><span>Vidéo finale jusqu'en 4K, à la qualité de la source, recadrée au besoin pour les réseaux (9:16, 1:1, 4:5), ou calque transparent ProRes 4444, WebM ou PNG pour Premiere, DaVinci Resolve ou Final Cut. Les marqueurs deviennent des chapitres YouTube.</span></li>
+          <li lang="en"><b>Export</b><span>Final video up to 4K at source quality, cropped for social media if needed (9:16, 1:1, 4:5), or a transparent ProRes 4444, WebM or PNG layer for Premiere, DaVinci Resolve or Final Cut. Markers become YouTube chapters.</span></li>
+          <li lang="es"><b>Exporta</b><span>Vídeo final hasta 4K con la calidad de origen, recortado para redes sociales si hace falta (9:16, 1:1, 4:5), o capa transparente ProRes 4444, WebM o PNG para Premiere, DaVinci Resolve o Final Cut. Los marcadores se convierten en capítulos de YouTube.</span></li>
+          <li lang="de"><b>Exportieren</b><span>Fertiges Video bis 4K in Originalqualität, bei Bedarf für soziale Netzwerke zugeschnitten (9:16, 1:1, 4:5), oder transparente Ebene als ProRes 4444, WebM oder PNG für Premiere, DaVinci Resolve oder Final Cut. Markierungen werden zu YouTube-Kapiteln.</span></li>
+          <li lang="pt"><b>Exporte</b><span>Vídeo final até 4K na qualidade de origem, recortado para redes sociais se necessário (9:16, 1:1, 4:5), ou camada transparente ProRes 4444, WebM ou PNG para Premiere, DaVinci Resolve ou Final Cut. Os marcadores viram capítulos do YouTube.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Atouts -->
+    <section id="atouts" style="padding-top:0">
+      <div class="wrap">
+        <p class="eyebrow"><span lang="fr">Pourquoi Telemetry Overlay</span><span lang="en">Why Telemetry Overlay</span><span lang="es">Por qué Telemetry Overlay</span><span lang="de">Warum Telemetry Overlay</span><span lang="pt">Por que o Telemetry Overlay</span></p>
+        <h2 lang="fr">Ce que les autres outils ne font pas.</h2>
+        <h2 lang="en">What other tools don't do.</h2>
+        <h2 lang="es">Lo que otras herramientas no hacen.</h2>
+        <h2 lang="de">Was andere Werkzeuge nicht können.</h2>
+        <h2 lang="pt">O que outras ferramentas não fazem.</h2>
+        <p class="sub" lang="fr">Comparé à DashWare, RaceRender, Garmin VIRB Edit et aux outils OSD FPV.</p>
+        <p class="sub" lang="en">Compared with DashWare, RaceRender, Garmin VIRB Edit and FPV OSD tools.</p>
+        <p class="sub" lang="es">Comparado con DashWare, RaceRender, Garmin VIRB Edit y las herramientas de OSD FPV.</p>
+        <p class="sub" lang="de">Im Vergleich zu DashWare, RaceRender, Garmin VIRB Edit und FPV-OSD-Werkzeugen.</p>
+        <p class="sub" lang="pt">Comparado com DashWare, RaceRender, Garmin VIRB Edit e ferramentas de OSD FPV.</p>
+        <div class="perks">
+          <div class="perk"><b lang="fr">Logs FPV natifs</b><b lang="en">Native FPV logs</b><b lang="es">Logs FPV nativos</b><b lang="de">Native FPV-Logs</b><b lang="pt">Logs FPV nativos</b><span lang="fr">EdgeTX, ArduPilot, INAV et DJI .txt lus sans conversion.</span><span lang="en">EdgeTX, ArduPilot, INAV and DJI .txt read with no conversion.</span><span lang="es">EdgeTX, ArduPilot, INAV y .txt de DJI leídos sin conversión.</span><span lang="de">EdgeTX, ArduPilot, INAV und DJI-.txt ohne Umwandlung gelesen.</span><span lang="pt">EdgeTX, ArduPilot, INAV e .txt da DJI lidos sem conversão.</span></div>
+          <div class="perk"><b lang="fr">Synchro automatique</b><b lang="en">Automatic sync</b><b lang="es">Sincronización automática</b><b lang="de">Automatische Synchronisation</b><b lang="pt">Sincronização automática</b><span lang="fr">Par le son des moteurs ou le mouvement de l'image.</span><span lang="en">By motor sound or image motion.</span><span lang="es">Por el sonido del motor o el movimiento de la imagen.</span><span lang="de">Über das Motorgeräusch oder die Bildbewegung.</span><span lang="pt">Pelo som do motor ou pelo movimento da imagem.</span></div>
+          <div class="perk"><b lang="fr">OSD + jauges</b><b lang="en">OSD + gauges</b><b lang="es">OSD + indicadores</b><b lang="de">OSD + Anzeigen</b><b lang="pt">OSD + indicadores</b><span lang="fr">L'OSD des lunettes redessiné avec les jauges d'un log de vol.</span><span lang="en">Goggle OSD redrawn alongside flight log gauges.</span><span lang="es">El OSD de las gafas redibujado junto a los indicadores del log de vuelo.</span><span lang="de">Brillen-OSD neu gezeichnet, zusammen mit den Anzeigen des Flug-Logs.</span><span lang="pt">OSD dos óculos redesenhado junto com os indicadores do log de voo.</span></div>
+          <div class="perk"><b lang="fr">Chapitres automatiques</b><b lang="en">Automatic chapters</b><b lang="es">Capítulos automáticos</b><b lang="de">Automatische Kapitel</b><b lang="pt">Capítulos automáticos</b><span lang="fr">Décollage, altitude max, batterie faible, tours de circuit… repérés dans le log, exportés en chapitres YouTube ou marqueurs DaVinci Resolve / Premiere.</span><span lang="en">Takeoff, max altitude, low battery, track laps… found in the log, exported as YouTube chapters or DaVinci Resolve / Premiere markers.</span><span lang="es">Despegue, altitud máxima, batería baja, vueltas de circuito… detectados en el log, exportados como capítulos de YouTube o marcadores de DaVinci Resolve / Premiere.</span><span lang="de">Start, maximale Höhe, Akku schwach, Runden auf der Strecke… im Log gefunden, als YouTube-Kapitel oder Markierungen für DaVinci Resolve / Premiere exportiert.</span><span lang="pt">Decolagem, altitude máxima, bateria fraca, voltas na pista… encontrados no log, exportados como capítulos do YouTube ou marcadores do DaVinci Resolve / Premiere.</span></div>
+          <div class="perk"><b lang="fr">Stabilisation gyro</b><b lang="en">Gyro stabilization</b><b lang="es">Estabilización por giroscopio</b><b lang="de">Gyro-Stabilisierung</b><b lang="pt">Estabilização por giroscópio</b><span lang="fr">L'image stabilisée par le gyroscope du log (en développement).</span><span lang="en">Footage stabilized with the log gyroscope (in development).</span><span lang="es">Imagen estabilizada con el giroscopio del log (en desarrollo).</span><span lang="de">Bild mit dem Gyroskop aus dem Log stabilisiert (in Entwicklung).</span><span lang="pt">Imagem estabilizada com o giroscópio do log (em desenvolvimento).</span></div>
+          <div class="perk"><b lang="fr">Analyse du vol</b><b lang="en">Flight analysis</b><b lang="es">Análisis de vuelo</b><b lang="de">Fluganalyse</b><b lang="pt">Análise de voo</b><span lang="fr">Courbes du log par-dessus la vidéo : formules, spectre du gyro, comparaison de deux vols, alertes (liaison, tension, vibrations), incrustables à l'export.</span><span lang="en">Log graphs over the video: formulas, gyro spectrum, two-flight comparison, alerts (link, voltage, vibrations), can be burned into the export.</span><span lang="es">Gráficas del log sobre el vídeo: fórmulas, espectro del giroscopio, comparación de dos vuelos, alertas (enlace, tensión, vibraciones), incrustables en la exportación.</span><span lang="de">Log-Diagramme über dem Video: Formeln, Gyro-Spektrum, Vergleich zweier Flüge, Warnungen (Link, Spannung, Vibrationen), im Export einblendbar.</span><span lang="pt">Gráficos do log sobre o vídeo: fórmulas, espectro do giroscópio, comparação de dois voos, alertas (link, tensão, vibrações), podem ser incrustados na exportação.</span></div>
+          <div class="perk"><b lang="fr">Gratuit, sans installation</b><b lang="en">Free, nothing to install</b><b lang="es">Gratis, nada que instalar</b><b lang="de">Kostenlos, nichts zu installieren</b><b lang="pt">Grátis, nada para instalar</b><span lang="fr">Une page web, installable comme une appli. Pas de compte.</span><span lang="en">A web page, installable as an app. No account.</span><span lang="es">Una página web, instalable como app. Sin cuenta.</span><span lang="de">Eine Webseite, als App installierbar. Ohne Konto.</span><span lang="pt">Uma página web, instalável como app. Sem conta.</span></div>
+          <div class="perk"><b lang="fr">Carnet de vol</b><b lang="en">Flight logbook</b><b lang="es">Diario de vuelo</b><b lang="de">Flugbuch</b><b lang="pt">Diário de voo</b><span lang="fr">Chaque log résumé et gardé dans le navigateur : totaux, carte des vols, santé des batteries, nouveaux vols repérés dans ton dossier.</span><span lang="en">Each log summarized and kept in the browser: totals, flights map, battery health, new flights spotted in your folder.</span><span lang="es">Cada log resumido y guardado en el navegador: totales, mapa de vuelos, estado de las baterías, nuevos vuelos detectados en tu carpeta.</span><span lang="de">Jedes Log zusammengefasst und im Browser gespeichert: Summen, Flugkarte, Akkuzustand, neue Flüge in deinem Ordner erkannt.</span><span lang="pt">Cada log resumido e guardado no navegador: totais, mapa dos voos, saúde das baterias, novos voos detectados na sua pasta.</span></div>
+          <div class="perk"><b lang="fr">Progression et records</b><b lang="en">Progress and records</b><b lang="es">Progreso y récords</b><b lang="de">Fortschritt und Rekorde</b><b lang="pt">Progresso e recordes</b><span lang="fr">Calendrier des jours volés, succès, records personnels battus, bilan de l'année en image à partager.</span><span lang="en">Flying-day calendar, achievements, beaten personal records, year in review as an image to share.</span><span lang="es">Calendario de días de vuelo, logros, récords personales batidos, resumen del año en una imagen para compartir.</span><span lang="de">Kalender der Flugtage, Erfolge, gebrochene persönliche Rekorde, Jahresrückblick als Bild zum Teilen.</span><span lang="pt">Calendário dos dias de voo, conquistas, recordes pessoais batidos, retrospectiva do ano em imagem para compartilhar.</span></div>
+          <div class="perk"><b lang="fr">Montage automatique</b><b lang="en">Auto edit</b><b lang="es">Montaje automático</b><b lang="de">Automatischer Schnitt</b><b lang="pt">Edição automática</b><span lang="fr">Les moments forts gardés seuls, puis un clip vertical, carré ou portrait prêt pour Shorts, Reels, TikTok et Instagram (expérimental).</span><span lang="en">Only the highlights kept, then a vertical, square or portrait clip ready for Shorts, Reels, TikTok and Instagram (experimental).</span><span lang="es">Solo se conservan los mejores momentos, y luego un clip vertical, cuadrado o retrato listo para Shorts, Reels, TikTok e Instagram (experimental).</span><span lang="de">Nur die Highlights bleiben, dann ein Clip im Hoch-, Quadrat- oder Porträtformat, bereit für Shorts, Reels, TikTok und Instagram (experimentell).</span><span lang="pt">Só os melhores momentos ficam, depois um clipe vertical, quadrado ou retrato pronto para Shorts, Reels, TikTok e Instagram (experimental).</span></div>
+          <div class="perk"><b lang="fr">Second écran</b><b lang="en">Second screen</b><b lang="es">Segunda pantalla</b><b lang="de">Zweiter Bildschirm</b><b lang="pt">Segunda tela</b><span lang="fr">L'aperçu vidéo ou les graphiques de l'analyse dans une fenêtre à part, pendant que le montage reste dans la principale.</span><span lang="en">The video preview or the analysis graphs in a separate window, while editing stays in the main one.</span><span lang="es">La vista previa del vídeo o las gráficas de análisis en una ventana aparte, mientras la edición sigue en la principal.</span><span lang="de">Die Videovorschau oder die Analysediagramme in einem eigenen Fenster, während die Bearbeitung im Hauptfenster bleibt.</span><span lang="pt">A pré-visualização do vídeo ou os gráficos de análise em uma janela separada, enquanto a edição continua na principal.</span></div>
+          <div class="perk"><b lang="fr">Projets réutilisables</b><b lang="en">Reusable projects</b><b lang="es">Proyectos reutilizables</b><b lang="de">Wiederverwendbare Projekte</b><b lang="pt">Projetos reutilizáveis</b><span lang="fr">Configuration de jauges exportable, projet .otproj à rouvrir plus tard.</span><span lang="en">Exportable gauge layout, .otproj project to reopen later.</span><span lang="es">Disposición de indicadores exportable, proyecto .otproj para reabrir más tarde.</span><span lang="de">Exportierbares Anzeigen-Layout, .otproj-Projekt zum späteren Wiederöffnen.</span><span lang="pt">Disposição dos indicadores exportável, projeto .otproj para reabrir depois.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final -->
+    <section class="final">
+      <div class="wrap">
+        <p class="eyebrow"><span lang="fr">Prêt à décoller</span><span lang="en">Ready for takeoff</span><span lang="es">Listo para despegar</span><span lang="de">Bereit zum Start</span><span lang="pt">Pronto para decolar</span></p>
+        <h2 lang="fr">Pas d'achat. Pas d'abonnement. Pas de serveur.</h2>
+        <h2 lang="en">No purchase. No subscription. No server.</h2>
+        <h2 lang="es">Sin compra. Sin suscripción. Sin servidor.</h2>
+        <h2 lang="de">Kein Kauf. Kein Abo. Kein Server.</h2>
+        <h2 lang="pt">Sem compra. Sem assinatura. Sem servidor.</h2>
+        <p class="price">0 €<small lang="fr">Toutes les fonctions, sans limite de durée ni filigrane.</small><small lang="en">Every feature, no time limit, no watermark.</small><small lang="es">Todas las funciones, sin límite de tiempo, sin marca de agua.</small><small lang="de">Alle Funktionen, ohne Zeitlimit, ohne Wasserzeichen.</small><small lang="pt">Todas as funções, sem limite de tempo, sem marca d'água.</small></p>
+        <div class="cta">
+          <a class="btn btn-main" href="./"><span lang="fr">▶ Ouvrir Telemetry Overlay</span><span lang="en">▶ Open Telemetry Overlay</span><span lang="es">▶ Abrir Telemetry Overlay</span><span lang="de">▶ Telemetry Overlay öffnen</span><span lang="pt">▶ Abrir o Telemetry Overlay</span></a>
+          <a class="btn btn-ghost" href="./#exemple"><span lang="fr">🎬 Essayer avec un exemple</span><span lang="en">🎬 Try with a sample</span><span lang="es">🎬 Probar con un ejemplo</span><span lang="de">🎬 Mit einem Beispiel ausprobieren</span><span lang="pt">🎬 Experimentar com um exemplo</span></a>
+          <a class="btn btn-ghost" href="guide.html"><span lang="fr">📖 Lire le guide</span><span lang="en">📖 Read the guide</span><span lang="es">📖 Leer la guía</span><span lang="de">📖 Anleitung lesen</span><span lang="pt">📖 Ler o guia</span></a>
+        </div>
+        <p class="donate"><span lang="fr">L'appli t'a plu ? Soutiens le projet :</span><span lang="en">Enjoying the app? Support the project:</span><span lang="es">¿Te gusta la app? Apoya el proyecto:</span><span lang="de">Gefällt dir die App? Unterstütze das Projekt:</span><span lang="pt">Gostou do app? Apoie o projeto:</span>
+          <a href="https://ko-fi.com/thibaultguillaume" target="_blank" rel="noopener">☕ Ko-fi</a>
+          <a href="https://paypal.me/ThiDom" target="_blank" rel="noopener">💙 PayPal</a>
+          <a href="https://github.com/sponsors/tguillaume02" target="_blank" rel="noopener">💖 GitHub Sponsors</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Telemetry Overlay · Thibault Guillaume · <a href="https://github.com/tguillaume02/telemetry-overlay/blob/main/LICENSE" target="_blank" rel="noopener"><span lang="fr">Tous droits réservés</span><span lang="en">All rights reserved</span><span lang="es">Todos los derechos reservados</span><span lang="de">Alle Rechte vorbehalten</span><span lang="pt">Todos os direitos reservados</span></a></span>
+      <span>
+        <a href="guide.html">Guide</a> ·
+        <a href="https://github.com/tguillaume02/telemetry-overlay/issues/new" target="_blank" rel="noopener"><span lang="fr">Signaler un bug</span><span lang="en">Report a bug</span><span lang="es">Informar de un error</span><span lang="de">Fehler melden</span><span lang="pt">Reportar um bug</span></a> ·
+        <a href="https://tguillaume02.github.io/" target="_blank" rel="noopener"><span lang="fr">Autres projets</span><span lang="en">Other projects</span><span lang="es">Otros proyectos</span><span lang="de">Andere Projekte</span><span lang="pt">Outros projetos</span></a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    // Langue partagée avec l'application et le guide (même clé de stockage)
+    (() => {
+      const KEY = 'telemetry-overlay-lang';
+      const root = document.documentElement;
+      // Seul un clic enregistre la langue ; à l'ouverture, la langue enregistrée reste telle quelle
+      const LANGS = ['fr', 'en', 'es', 'de', 'pt'];
+      const set = (id, save) => {
+        root.dataset.lang = id;
+        root.lang = id;
+        if (save) try { localStorage.setItem(KEY, id); } catch { /* stockage indisponible */ }
+        document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === id)));
+      };
+      let id;
+      try { id = localStorage.getItem(KEY); } catch { /* stockage indisponible */ }
+      // Sinon la langue du navigateur (pt-BR -> pt), sinon l'anglais
+      if (!LANGS.includes(id)) {
+        const prefs = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+        id = prefs.map(p => String(p).slice(0, 2).toLowerCase()).find(l => LANGS.includes(l)) || 'en';
+      }
+      document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => set(b.dataset.setLang, true)));
+      set(id, false);
+    })();
+  </script>
+  <!-- Statistiques de visite (js/accueil.js) ; ?nometrics pour ne pas être compté -->
+  <script type="module" src="js/lang-menu.js"></script>
+  <script type="module" src="js/accueil.js"></script>
+</body>
+</html>
